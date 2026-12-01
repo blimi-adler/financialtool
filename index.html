@@ -3360,7 +3360,7 @@ function psFmt(v,f){
   if(v==null)return '';if(v instanceof PsErr)return v.code;if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v!=='number')return String(v);
   if(!isFinite(v))return '#NUM!';
   if(f==='percent')return (Math.round(v*1000)/10).toLocaleString('en-US',{maximumFractionDigits:1})+'%';
-  if(f==='currency'){const a=Math.abs(v);return (v<0?'-':'')+'$'+a.toLocaleString('en-US',{minimumFractionDigits:Math.round(a*100)%100?2:0,maximumFractionDigits:2});}
+  if(f==='currency'){const a=Math.round(Math.abs(v));return (v<0&&a?'-':'')+'$'+a.toLocaleString('en-US');}
   if(f==='number')return v.toLocaleString('en-US',{maximumFractionDigits:2});
   return Math.abs(v)>=1000?v.toLocaleString('en-US',{maximumFractionDigits:2}):String(Math.round(v*1e6)/1e6);
 }
@@ -3521,7 +3521,7 @@ function psImport(ev){
   const f=ev.target.files[0];if(!f)return;if(typeof XLSX==='undefined'){alert('The Excel library did not load.');return;}
   const rd=new FileReader();rd.onload=e=>{try{const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array',cellFormula:true,cellNF:true});
       psSnap();const added=[];
-      wb.SheetNames.forEach(n=>{const ws=wb.Sheets[n];const s=psNewSheet(n);s.colW={};const rg=ws['!ref']?XLSX.utils.decode_range(ws['!ref']):{e:{r:0,c:0}};
+      wb.SheetNames.forEach(n=>{const ws=wb.Sheets[n];const s=psNewSheet(PS.sheets.some(x=>x.name===n)?n+' (imported)':n);s.colW={};const rg=ws['!ref']?XLSX.utils.decode_range(ws['!ref']):{e:{r:0,c:0}};
         Object.keys(ws).forEach(k=>{if(k[0]==='!')return;const c=ws[k],p=psParseKey(k);if(!p)return;const cell={};
           if(c.f)cell.v='='+c.f;else if(c.v!=null&&c.v!=='')cell.v=c.t==='n'?c.v:String(c.w!=null&&c.t!=='s'?c.v:c.v);else return;
           const z=String(c.z||'');if(/%/.test(z))cell.f='percent';else if(/\$/.test(z))cell.f='currency';else if(/#,##0/.test(z))cell.f='number';
