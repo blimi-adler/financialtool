@@ -320,6 +320,43 @@ tr.drag-over td{border-top:2px solid var(--red)}
 #rp-print .adv-print h2{font-size:16px;font-weight:600;margin:18px 0 6px;border-top:1px solid #E3D9CA;padding-top:10px}
 #rp-print .adv-print ul{margin:0 0 8px 20px}#rp-print .adv-print p{margin:0 0 6px}
 #rp-print .adv-date,#rp-print .adv-foot{color:#6B6560;font-size:12px}#rp-print .adv-foot{margin-top:18px}
+/* planning sheet */
+.ps-card h3 .pill{margin-left:6px}
+.ps-sub{font-size:12.5px;color:var(--stone);margin:-4px 0 12px}
+.ps-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.ps-bar .btn{padding:6px 11px;font-size:12px}
+.ps-bar select{border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 8px;font-size:12px;font-family:var(--font-body)}
+.ps-bar .tb{border:1px solid var(--cardb);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-body);color:var(--black)}
+.ps-bar .tb:hover{border-color:var(--black)}.ps-bar .tb.on{background:var(--black);color:var(--cream);border-color:var(--black)}
+.ps-sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+.ps-fxrow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.ps-name{min-width:56px;text-align:center;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--gray-100)}
+.ps-fxl{font-style:italic;font-weight:600;color:var(--stone);font-size:13px}
+#ps-fx{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff}
+#ps-fx:focus{outline:none;border-color:var(--black)}
+.ps-wrap{overflow:auto;max-height:560px;border:1px solid var(--cardb);border-radius:12px;background:#fff}
+#ps-host{outline:none}
+.ps-grid{border-collapse:separate;border-spacing:0;font-size:12.5px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.ps-grid th{position:sticky;top:0;background:var(--gray-100);color:var(--stone);font-weight:600;font-size:11.5px;border-right:1px solid var(--line);border-bottom:1px solid var(--cardb);padding:3px 4px;z-index:2;user-select:none}
+.ps-grid th.on{background:var(--sand);color:var(--black)}
+.ps-grid .ps-ch{position:sticky;top:0;text-align:center}
+.ps-grid .ps-rz{position:absolute;right:-3px;top:0;width:6px;height:100%;cursor:col-resize}
+.ps-grid .ps-rh{position:sticky;left:0;z-index:1;width:38px;min-width:38px;text-align:center}
+.ps-grid .ps-corner{position:sticky;left:0;top:0;z-index:3;width:38px;min-width:38px}
+.ps-c{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 6px;height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:cell;position:relative;background:#fff}
+.ps-c.num{text-align:right}.ps-c.neg{color:var(--red)}.ps-c.err{color:var(--red);font-weight:600}.ps-c.b{font-weight:600}
+.ps-c.k{background:#F4EEE3}
+.ps-c.in{background:#E9E2D6}
+.ps-c.cur{outline:2px solid var(--black);outline-offset:-2px;z-index:1}
+.ps-in{position:absolute;inset:0;width:100%;height:100%;border:none;outline:2px solid var(--black);outline-offset:-2px;padding:3px 6px;font:inherit;background:#fff;z-index:2}
+.ps-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.ps-tab{border:1px solid var(--cardb);background:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-body);color:var(--black)}
+.ps-tab.on{background:var(--black);color:var(--cream);border-color:var(--black)}
+.ps-tab.add{border-style:dashed;color:var(--stone)}
+.ps-stat{font-size:12px;color:var(--stone);margin-left:auto}
+.ps-help summary{cursor:pointer;font-size:12.5px;color:var(--stone);margin-top:10px}
+.ps-help div{font-size:12.5px;color:var(--black);line-height:1.6;margin-top:6px}
+.ps-help code{background:var(--gray-100);border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:12px}
 /* switch between apps */
 .app-switch{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--black);text-decoration:none;border:1px solid var(--gray-300);border-radius:999px;padding:6px 14px;background:var(--white)}
 .app-switch:hover{border-color:var(--black)}
@@ -612,6 +649,41 @@ tr.drag-over td{border-top:2px solid var(--ink)}
     <div style="overflow-x:auto"><table class="dt"><thead><tr><th>From</th><th>Type</th><th>Label</th><th>Amount</th><th></th></tr></thead><tbody id="oe-tb"></tbody></table></div>
   </div>
   <div id="proj-results"></div>
+  <div class="card ps-card" style="margin-top:16px">
+    <h3>Planning sheet <span class="pill gray">like Excel</span></h3>
+    <div class="ps-sub">An open sheet to plan and try out numbers with formulas. Start from the projection above or a blank sheet, and duplicate a sheet to compare scenarios.</div>
+    <div class="ps-bar">
+      <button class="btn dark" onclick="psFromProjection()"><i class="ti ti-table-import"></i> Start from projection</button>
+      <button class="btn" onclick="if(!Object.keys(psSheet().cells).length||confirm('Clear everything on this sheet?')){psSnap();psSheet().cells={};psRender();}"><i class="ti ti-eraser"></i> Clear sheet</button>
+      <span class="ps-sep"></span>
+      <button class="btn" onclick="psExport()"><i class="ti ti-file-spreadsheet"></i> Export to Excel</button>
+      <label class="btn"><i class="ti ti-file-upload"></i> Import Excel<input type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="psImport(event)"></label>
+    </div>
+    <div class="ps-bar">
+      <button type="button" class="tb" id="ps-bold" title="Bold (Ctrl+B)" onclick="psToggleBold()"><b>B</b></button>
+      <select id="ps-fmt" aria-label="Number format" onchange="psSetFmt(this.value);document.getElementById('ps-host').focus()"><option value="general">General</option><option value="currency">Currency $</option><option value="percent">Percent %</option><option value="number">Number 1,000</option></select>
+      <span class="ps-sep"></span>
+      <button type="button" class="tb" title="Fill down (Ctrl+D)" onclick="psFill('down')">Fill ↓</button>
+      <button type="button" class="tb" title="Fill right (Ctrl+R)" onclick="psFill('right')">Fill →</button>
+      <span class="ps-sep"></span>
+      <button type="button" class="tb" title="Insert a row above" onclick="psStructure('row',Math.min(PS.sel.r,PS.sel.r2),false)">+ Row</button>
+      <button type="button" class="tb" title="Delete this row" onclick="psStructure('row',PS.sel.r,true)">− Row</button>
+      <button type="button" class="tb" title="Insert a column to the left" onclick="psStructure('col',Math.min(PS.sel.c,PS.sel.c2),false)">+ Column</button>
+      <button type="button" class="tb" title="Delete this column" onclick="psStructure('col',PS.sel.c,true)">− Column</button>
+      <span class="ps-sep"></span>
+      <button type="button" class="tb" title="Undo (Ctrl+Z)" onclick="psUndo()">Undo</button>
+      <button type="button" class="tb" title="Redo (Ctrl+Y)" onclick="psRedo()">Redo</button>
+      <span class="ps-stat" id="ps-stat"></span>
+    </div>
+    <div class="ps-fxrow"><span class="ps-name" id="ps-name">A1</span><span class="ps-fxl">fx</span><input id="ps-fx" aria-label="Cell content or formula" placeholder="Type a value or a formula like =SUM(B8:M8)"></div>
+    <div class="ps-wrap"><div id="ps-host" tabindex="0"></div></div>
+    <div class="ps-tabs" id="ps-tabs"></div>
+    <details class="ps-help"><summary>How to use the sheet</summary><div>
+      Click a cell and type. Start with <code>=</code> for a formula, for example <code>=B8*(1+$B$3)</code> or <code>=SUM(B8:M8)</code>. While typing a formula, click another cell to add it.<br>
+      <b>Keys:</b> arrows to move, Enter or F2 to edit, Tab to go right, Delete to clear, Shift + arrows or drag to select, Ctrl+C / Ctrl+V to copy and paste (works with Excel and Google Sheets), Ctrl+D fill down, Ctrl+R fill right, Ctrl+Z undo.<br>
+      <b>Functions:</b> SUM, AVERAGE, MIN, MAX, COUNT, ROUND, ROUNDUP, ROUNDDOWN, ABS, IF, IFERROR, AND, OR, NOT, PMT (loan payment, e.g. <code>=PMT(6%/12,60,-45000)</code>). Use <code>$</code> to keep a reference fixed when filling.<br>
+      Shaded cells are typed numbers (inputs). Everything else is calculated. Sheets save with the client file.</div></details>
+  </div>
   <div data-adv="projections"></div>
   <div class="br"><button class="btn primary" onclick="T('cashflow')">Cash Flow <i class="ti ti-arrow-right"></i></button></div>
 </div>
@@ -2451,6 +2523,7 @@ function saveSession(){
     issues: isL,
     reports: repL,
     advice: ADV,
+    plan: {sheets: PS.sheets, active: PS.active},
     pricing: {
       px_labor: getVal('px_labor'), px_mat: getVal('px_mat'), px_oh: getVal('px_oh'),
       px_jobs: getVal('px_jobs'), px_jobs_yr: getVal('px_jobs_yr'),
@@ -2476,6 +2549,7 @@ function resetAll(){
   Object.keys(chk).forEach(p=>{chk[p]=chk[p].map(()=>false);});
   [ccL,lnL,ciL,coL,colL,isL,pkgL,raL,oeL,mixL,repL].forEach(a=>a.splice(0,a.length));
   Object.keys(ADV).forEach(k=>delete ADV[k]);
+  PS.sheets=[psNewSheet('Base')];PS.active=0;PS.sel={r:0,c:0,r2:0,c2:0};PS.undo=[];PS.redo=[];psRender();
   rRep();
   Object.keys(snData).forEach(k=>delete snData[k]);
   Object.keys(snFormulas).forEach(k=>delete snFormulas[k]);
@@ -2547,6 +2621,7 @@ function loadSession(event){
       // Issues
       if(data.issues){ isL.splice(0,isL.length,...data.issues); rIss(); }
       if(Array.isArray(data.reports)){ repL.splice(0,repL.length,...data.reports); rRep(); }
+      if(data.plan&&Array.isArray(data.plan.sheets)&&data.plan.sheets.length){ PS.sheets=data.plan.sheets; PS.active=Math.min(data.plan.active||0,PS.sheets.length-1); PS.sel={r:0,c:0,r2:0,c2:0}; PS.undo=[]; psRender(); }
       if(data.advice&&typeof data.advice==='object'){ Object.keys(data.advice).forEach(k=>{ if(ADV_TABS[k]||k==='dashboard') ADV[k]=data.advice[k]; }); }
 
       // Pricing
@@ -3170,10 +3245,335 @@ function rpSuggest(i){
   if(r.notes&&r.notes.trim()&&!confirm('Replace the current Key Takeaways with suggested ones?'))return;
   r.notes=txt;rRep();toast('Suggested takeaways added. Edit them as needed.');
 }
+// ================= PLANNING SHEET (Excel-style grid with formulas) =================
+// Built in, no outside library. Cells keep what you type; values starting with "=" are formulas.
+const PS={sheets:[],active:0,sel:{r:0,c:0,r2:0,c2:0},editing:false,clip:null,undo:[],redo:[]};
+const PS_FMTS={general:'General',number:'Number',currency:'Currency $',percent:'Percent %'};
+function psColName(i){let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+function psColIdx(s){let n=0;for(const ch of s)n=n*26+(ch.charCodeAt(0)-64);return n-1;}
+function psKey(r,c){return psColName(c)+(r+1);}
+function psParseKey(k){const m=/^([A-Z]{1,3})(\d+)$/.exec(k);return m?{r:+m[2]-1,c:psColIdx(m[1])}:null;}
+function psNewSheet(name){return {name:name||'Sheet',cells:{},rows:40,cols:15,colW:{0:210}};}
+function psSheet(){return PS.sheets[PS.active];}
+
+// ---------- formula engine ----------
+class PsErr{constructor(c){this.code=c;}toString(){return this.code;}}
+const E=c=>new PsErr(c);
+const PS_AST=new Map();
+function psTokenize(src){
+  const t=[];let i=0;
+  while(i<src.length){const ch=src[i];
+    if(/\s/.test(ch)){i++;continue;}
+    if(ch==='"'){let j=i+1,s='';while(j<src.length){if(src[j]==='"'){if(src[j+1]==='"'){s+='"';j+=2;continue;}break;}s+=src[j++];}t.push({k:'str',v:s});i=j+1;continue;}
+    let m;
+    if((m=/^\$?[A-Z]{1,3}\$?\d+(:\$?[A-Z]{1,3}\$?\d+)?/i.exec(src.slice(i)))&&!/^[A-Z]{1,3}\d+\s*\(/i.test(src.slice(i))){t.push({k:'ref',v:m[0].toUpperCase()});i+=m[0].length;continue;}
+    if((m=/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(src.slice(i)))){t.push({k:'num',v:parseFloat(m[0])});i+=m[0].length;continue;}
+    if((m=/^[A-Z_][A-Z0-9_.]*/i.exec(src.slice(i)))){const w=m[0].toUpperCase();t.push(w==='TRUE'||w==='FALSE'?{k:'bool',v:w==='TRUE'}:{k:'name',v:w});i+=m[0].length;continue;}
+    if((m=/^(<>|<=|>=|[-+*/^&=<>(),%:])/.exec(src.slice(i)))){t.push({k:'op',v:m[0]});i+=m[0].length;continue;}
+    throw E('#NAME?');
+  }
+  return t;
+}
+function psParse(src){
+  if(PS_AST.has(src))return PS_AST.get(src);
+  const t=psTokenize(src);let p=0;
+  const peek=()=>t[p],next=()=>t[p++],isOp=v=>t[p]&&t[p].k==='op'&&t[p].v===v;
+  function cmp(){let l=cat();while(t[p]&&t[p].k==='op'&&['=','<>','<','>','<=','>='].includes(t[p].v)){const o=next().v;l={op:o,l,r:cat()};}return l;}
+  function cat(){let l=add();while(isOp('&')){next();l={op:'&',l,r:add()};}return l;}
+  function add(){let l=mul();while(isOp('+')||isOp('-')){const o=next().v;l={op:o,l,r:mul()};}return l;}
+  function mul(){let l=pow();while(isOp('*')||isOp('/')){const o=next().v;l={op:o,l,r:pow()};}return l;}
+  function pow(){let l=un();while(isOp('^')){next();l={op:'^',l,r:un()};}return l;}
+  function un(){if(isOp('-')){next();return {op:'neg',l:un()};}if(isOp('+')){next();return un();}return pct();}
+  function pct(){let l=prim();while(isOp('%')){next();l={op:'%',l};}return l;}
+  function prim(){const k=next();if(!k)throw E('#ERROR!');
+    if(k.k==='num')return {n:k.v};if(k.k==='str')return {s:k.v};if(k.k==='bool')return {b:k.v};
+    if(k.k==='ref')return k.v.includes(':')?{rng:k.v}:{ref:k.v};
+    if(k.k==='name'){if(!isOp('('))throw E('#NAME?');next();const args=[];if(!isOp(')')){args.push(cmp());while(isOp(',')){next();args.push(cmp());}}if(!isOp(')'))throw E('#ERROR!');next();return {fn:k.v,args};}
+    if(k.k==='op'&&k.v==='('){const e=cmp();if(!isOp(')'))throw E('#ERROR!');next();return e;}
+    throw E('#ERROR!');}
+  const ast=cmp();if(p<t.length)throw E('#ERROR!');
+  PS_AST.set(src,ast);return ast;
+}
+function psLit(v){if(v==null||v==='')return null;if(typeof v==='number'||typeof v==='boolean')return v;
+  const s=String(v).trim();if(/^-?\(?\$?-?[\d,]*\.?\d+\)?%?$/.test(s)&&/\d/.test(s)){let neg=/^-|^\(.*\)$|\$-/.test(s);let n=parseFloat(s.replace(/[$,()%-]/g,''));if(isNaN(n))return s;if(neg)n=-n;return /%$/.test(s)?n/100:n;}
+  if(/^(true|false)$/i.test(s))return /^true$/i.test(s);return s;}
+function psEvalSheet(sh){
+  const cache={},stack=new Set();
+  const cell=k=>{const pk=psParseKey(k);if(!pk||pk.r>=Math.max(sh.rows,1000)||pk.c>=702)return E('#REF!');if(k in cache)return cache[k];if(stack.has(k))return E('#CIRC!');
+    const c=sh.cells[k];let v=null;
+    if(c&&typeof c.v==='string'&&c.v.startsWith('=')){stack.add(k);try{v=ev(psParse(c.v.slice(1)));if(Array.isArray(v))v=v[0]??null;}catch(e){v=e instanceof PsErr?e:E('#ERROR!');}stack.delete(k);}
+    else v=c?psLit(c.v):null;
+    cache[k]=v;return v;};
+  const range=s=>{const [a,b]=s.replace(/\$/g,'').split(':').map(psParseKey);if(!a||!b)throw E('#REF!');const out=[];
+    for(let r=Math.min(a.r,b.r);r<=Math.max(a.r,b.r);r++)for(let c=Math.min(a.c,b.c);c<=Math.max(a.c,b.c);c++)out.push(cell(psKey(r,c)));return out;};
+  const num=v=>{if(v instanceof PsErr)throw v;if(v==null||v==='')return 0;if(typeof v==='boolean')return v?1:0;if(typeof v==='number')return v;const n=psLit(v);if(typeof n==='number')return n;throw E('#VALUE!');};
+  const flat=args=>args.flatMap(a=>{const v=ev(a);return Array.isArray(v)?v:[v];});
+  const nums=args=>{const out=[];args.forEach(a=>{const v=ev(a);if(Array.isArray(v))v.forEach(x=>{if(x instanceof PsErr)throw x;if(typeof x==='number')out.push(x);});else out.push(num(v));});return out;};
+  const truthy=v=>{if(v instanceof PsErr)throw v;if(typeof v==='string')return v!=='';return !!v;};
+  const FN={
+    SUM:a=>nums(a).reduce((s,x)=>s+x,0),
+    AVERAGE:a=>{const n=nums(a);if(!n.length)throw E('#DIV/0!');return n.reduce((s,x)=>s+x,0)/n.length;},
+    MIN:a=>{const n=nums(a);return n.length?Math.min(...n):0;},MAX:a=>{const n=nums(a);return n.length?Math.max(...n):0;},
+    COUNT:a=>flat(a).filter(x=>typeof x==='number').length,
+    ROUND:a=>{const f=10**num(ev(a[1]||{n:0}));return Math.round(num(ev(a[0]))*f)/f;},
+    ROUNDUP:a=>{const f=10**num(ev(a[1]||{n:0}));const x=num(ev(a[0]));return Math.sign(x)*Math.ceil(Math.abs(x)*f)/f;},
+    ROUNDDOWN:a=>{const f=10**num(ev(a[1]||{n:0}));const x=num(ev(a[0]));return Math.sign(x)*Math.floor(Math.abs(x)*f)/f;},
+    ABS:a=>Math.abs(num(ev(a[0]))),
+    IF:a=>truthy(ev(a[0]))?(a[1]?ev(a[1]):true):(a[2]?ev(a[2]):false),
+    IFERROR:a=>{try{const v=ev(a[0]);if(v instanceof PsErr)return ev(a[1]);return v;}catch(e){return ev(a[1]);}},
+    AND:a=>flat(a).every(truthy),OR:a=>flat(a).some(truthy),NOT:a=>!truthy(ev(a[0])),
+    PMT:a=>{const r=num(ev(a[0])),n=num(ev(a[1])),pv=num(ev(a[2])),fv=a[3]?num(ev(a[3])):0,ty=a[4]?num(ev(a[4])):0;
+      if(!n)throw E('#NUM!');if(r===0)return -(pv+fv)/n;const f=(1+r)**n;return -(r*(pv*f+fv))/((1+r*ty)*(f-1));},
+  };
+  function ev(n){
+    if('n' in n)return n.n;if('s' in n)return n.s;if('b' in n)return n.b;
+    if(n.ref)return cell(n.ref.replace(/\$/g,''));if(n.rng)return range(n.rng);
+    if(n.fn){const f=FN[n.fn];if(!f)throw E('#NAME?');return f(n.args);}
+    if(n.op==='neg')return -num(ev(n.l));if(n.op==='%')return num(ev(n.l))/100;
+    const l=ev(n.l),r=ev(n.r);
+    if(n.op==='&'){if(l instanceof PsErr)throw l;if(r instanceof PsErr)throw r;return String(l??'')+String(r??'');}
+    if(['=','<>','<','>','<=','>='].includes(n.op)){if(l instanceof PsErr)throw l;if(r instanceof PsErr)throw r;const a=typeof l==='string'||typeof r==='string'?String(l??'').toLowerCase():num(l),b=typeof l==='string'||typeof r==='string'?String(r??'').toLowerCase():num(r);
+      return {'=':a===b,'<>':a!==b,'<':a<b,'>':a>b,'<=':a<=b,'>=':a>=b}[n.op];}
+    const a=num(l),b=num(r);
+    if(n.op==='+')return a+b;if(n.op==='-')return a-b;if(n.op==='*')return a*b;
+    if(n.op==='/'){if(b===0)throw E('#DIV/0!');return a/b;}if(n.op==='^')return a**b;
+    throw E('#ERROR!');
+  }
+  return cell;
+}
+// shift relative references (used by fill, paste, insert/delete)
+function psShift(src,dr,dc,opts){
+  if(typeof src!=='string'||!src.startsWith('='))return src;
+  return src.split('"').map((part,i)=>i%2?part:part.replace(/(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\d(A-Z])/g,(m,ca,col,ra,row,off,str)=>{
+    if(/[A-Z_]$/i.test(str.slice(0,off)))return m; // part of a function name
+    let c=psColIdx(col),r=+row-1;
+    if(opts){ // structural change: everything moves, absolute or not
+      if(opts.rowAt!=null){if(opts.del&&r===opts.rowAt)return '#REF!';if(r>=opts.rowAt+(opts.del?1:0))r+=opts.del?-1:1;}
+      if(opts.colAt!=null){if(opts.del&&c===opts.colAt)return '#REF!';if(c>=opts.colAt+(opts.del?1:0))c+=opts.del?-1:1;}
+    } else {if(!ra)r+=dr;if(!ca)c+=dc;}
+    if(r<0||c<0)return '#REF!';
+    return ca+psColName(c)+ra+(r+1);})).join('"');
+}
+
+// ---------- display ----------
+function psFmt(v,f){
+  if(v==null)return '';if(v instanceof PsErr)return v.code;if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v!=='number')return String(v);
+  if(!isFinite(v))return '#NUM!';
+  if(f==='percent')return (Math.round(v*1000)/10).toLocaleString('en-US',{maximumFractionDigits:1})+'%';
+  if(f==='currency'){const a=Math.abs(v);return (v<0?'-':'')+'$'+a.toLocaleString('en-US',{minimumFractionDigits:Math.round(a*100)%100?2:0,maximumFractionDigits:2});}
+  if(f==='number')return v.toLocaleString('en-US',{maximumFractionDigits:2});
+  return Math.abs(v)>=1000?v.toLocaleString('en-US',{maximumFractionDigits:2}):String(Math.round(v*1e6)/1e6);
+}
+
+// ---------- rendering ----------
+let psCellFn=null;
+function psRender(){
+  const host=document.getElementById('ps-host');if(!host)return;
+  if(!PS.sheets.length)PS.sheets.push(psNewSheet('Base'));
+  if(PS.active>=PS.sheets.length)PS.active=0;
+  const sh=psSheet();psCellFn=psEvalSheet(sh);
+  const s=PS.sel,r1=Math.min(s.r,s.r2),r2=Math.max(s.r,s.r2),c1=Math.min(s.c,s.c2),c2=Math.max(s.c,s.c2);
+  let h='<table class="ps-grid" role="grid" aria-label="Planning sheet"><thead><tr><th class="ps-corner"></th>';
+  for(let c=0;c<sh.cols;c++)h+='<th class="ps-ch'+(c>=c1&&c<=c2?' on':'')+'" style="width:'+(sh.colW[c]||96)+'px" data-col="'+c+'">'+psColName(c)+'<span class="ps-rz" data-rz="'+c+'"></span></th>';
+  h+='</tr></thead><tbody>';
+  for(let r=0;r<sh.rows;r++){h+='<tr><th class="ps-rh'+(r>=r1&&r<=r2?' on':'')+'">'+(r+1)+'</th>';
+    for(let c=0;c<sh.cols;c++){const k=psKey(r,c),cell=sh.cells[k];const v=cell?psCellFn(k):null;
+      const cls=['ps-c'];if(r>=r1&&r<=r2&&c>=c1&&c<=c2)cls.push('in');if(r===s.r&&c===s.c)cls.push('cur');
+      if(cell&&cell.b)cls.push('b');if(typeof v==='number')cls.push('num');if(typeof v==='number'&&v<0)cls.push('neg');if(v instanceof PsErr)cls.push('err');if(cell&&typeof cell.v==='string'&&cell.v.startsWith('='))cls.push('fx');else if(cell&&typeof cell.v==='number')cls.push('k');
+      h+='<td class="'+cls.join(' ')+'" data-r="'+r+'" data-c="'+c+'">'+esc(psFmt(v,cell&&cell.f))+'</td>';}
+    h+='</tr>';}
+  h+='</tbody></table>';
+  host.innerHTML=h;
+  document.getElementById('ps-tabs').innerHTML=PS.sheets.map((x,i)=>'<button type="button" class="ps-tab'+(i===PS.active?' on':'')+'" onclick="psSwitch('+i+')" ondblclick="psRename('+i+')" title="Double-click to rename">'+esc(x.name)+'</button>').join('')+
+    '<button type="button" class="ps-tab add" onclick="psAddSheet(false)" title="New blank sheet">+ Sheet</button><button type="button" class="ps-tab add" onclick="psAddSheet(true)" title="Copy this sheet to try a different scenario">Duplicate</button>'+(PS.sheets.length>1?'<button type="button" class="ps-tab add" onclick="psDelSheet()" title="Delete this sheet">Delete sheet</button>':'');
+  psSyncBar();
+}
+function psSyncBar(){const sh=psSheet(),k=psKey(PS.sel.r,PS.sel.c),c=sh.cells[k];
+  document.getElementById('ps-name').textContent=k;
+  const fx=document.getElementById('ps-fx');if(document.activeElement!==fx)fx.value=c?String(c.v??''):'';
+  document.getElementById('ps-fmt').value=(c&&c.f)||'general';
+  document.getElementById('ps-bold').classList.toggle('on',!!(c&&c.b));
+  const s=PS.sel;if(s.r!==s.r2||s.c!==s.c2){let sum=0,n=0;for(let r=Math.min(s.r,s.r2);r<=Math.max(s.r,s.r2);r++)for(let cc=Math.min(s.c,s.c2);cc<=Math.max(s.c,s.c2);cc++){const v=psCellFn(psKey(r,cc));if(typeof v==='number'){sum+=v;n++;}}
+    document.getElementById('ps-stat').textContent=n?'Sum '+psFmt(sum,'number')+' · Average '+psFmt(sum/n,'number')+' · Count '+n:'';}
+  else document.getElementById('ps-stat').textContent='';
+}
+
+// ---------- editing ----------
+function psSnap(){PS.undo.push(JSON.stringify(PS.sheets));if(PS.undo.length>60)PS.undo.shift();PS.redo=[];}
+function psUndo(){if(!PS.undo.length)return;PS.redo.push(JSON.stringify(PS.sheets));PS.sheets=JSON.parse(PS.undo.pop());psRender();}
+function psRedo(){if(!PS.redo.length)return;PS.undo.push(JSON.stringify(PS.sheets));PS.sheets=JSON.parse(PS.redo.pop());psRender();}
+function psSet(r,c,v,keepFmt){const sh=psSheet(),k=psKey(r,c);let cell=sh.cells[k]||{};
+  if(typeof v==='string'){v=v.trim();if(v&&!v.startsWith('=')){const n=psLit(v);if(typeof n==='number'){if(/%$/.test(v)&&!cell.f)cell.f='percent';else if(/^\(?-?\$/.test(v)&&!cell.f)cell.f='currency';v=n;}}}
+  if(v===''||v==null){delete cell.v;}else cell.v=v;
+  if(cell.v==null&&!cell.f&&!cell.b)delete sh.cells[k];else sh.cells[k]=cell;
+  if(r>=sh.rows-1)sh.rows=r+6;if(c>=sh.cols-1)sh.cols=c+3;}
+function psSelRect(){const s=PS.sel;return {r1:Math.min(s.r,s.r2),r2:Math.max(s.r,s.r2),c1:Math.min(s.c,s.c2),c2:Math.max(s.c,s.c2)};}
+function psMove(dr,dc,extend){const sh=psSheet();const s=PS.sel;
+  if(extend){s.r2=Math.max(0,Math.min(sh.rows-1,s.r2+dr));s.c2=Math.max(0,Math.min(sh.cols-1,s.c2+dc));}
+  else{s.r=Math.max(0,Math.min(sh.rows-1,s.r+dr));s.c=Math.max(0,Math.min(sh.cols-1,s.c+dc));s.r2=s.r;s.c2=s.c;}
+  psRender();psScroll();}
+function psScroll(){const el=document.querySelector('#ps-host td.cur');if(el)el.scrollIntoView({block:'nearest',inline:'nearest'});}
+function psStartEdit(initial){
+  const td=document.querySelector('#ps-host td.cur');if(!td)return;const sh=psSheet(),k=psKey(PS.sel.r,PS.sel.c),c=sh.cells[k];
+  PS.editing=true;const inp=document.createElement('input');inp.className='ps-in';inp.value=initial!=null?initial:(c?String(c.v??''):'');
+  td.textContent='';td.appendChild(inp);inp.focus();if(initial==null)inp.select();else inp.setSelectionRange(inp.value.length,inp.value.length);
+  inp.addEventListener('input',()=>{document.getElementById('ps-fx').value=inp.value;});
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();psCommit(inp.value);psMove(e.shiftKey?-1:1,0);}
+    else if(e.key==='Tab'){e.preventDefault();psCommit(inp.value);psMove(0,e.shiftKey?-1:1);}
+    else if(e.key==='Escape'){e.preventDefault();PS.editing=false;psRender();document.getElementById('ps-host').focus();}
+    e.stopPropagation();});
+  inp.addEventListener('blur',()=>{if(PS.editing)psCommit(inp.value);});
+}
+function psCommit(v){if(!PS.editing)return;PS.editing=false;psSnap();psSet(PS.sel.r,PS.sel.c,v);psRender();document.getElementById('ps-host').focus();}
+function psClear(){psSnap();const {r1,r2,c1,c2}=psSelRect();for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){const k=psKey(r,c),cell=psSheet().cells[k];if(cell){delete cell.v;if(!cell.f&&!cell.b)delete psSheet().cells[k];}}psRender();}
+function psFill(dir){psSnap();const sh=psSheet(),{r1,r2,c1,c2}=psSelRect();
+  if(dir==='down'){const top=r1===r2?r1-1:r1;if(top<0)return;for(let c=c1;c<=c2;c++){const src=sh.cells[psKey(top,c)];for(let r=top+1;r<=r2;r++){if(src){sh.cells[psKey(r,c)]=Object.assign({},src,{v:psShift(src.v,r-top,0)});}else delete sh.cells[psKey(r,c)];}}}
+  else{const left=c1===c2?c1-1:c1;if(left<0)return;for(let r=r1;r<=r2;r++){const src=sh.cells[psKey(r,left)];for(let c=left+1;c<=c2;c++){if(src){sh.cells[psKey(r,c)]=Object.assign({},src,{v:psShift(src.v,0,c-left)});}else delete sh.cells[psKey(r,c)];}}}
+  psRender();}
+function psSetFmt(f){psSnap();const sh=psSheet(),{r1,r2,c1,c2}=psSelRect();for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){const k=psKey(r,c),cell=sh.cells[k]||{};if(f==='general')delete cell.f;else cell.f=f;if(cell.v==null&&!cell.f&&!cell.b)delete sh.cells[k];else sh.cells[k]=cell;}psRender();}
+function psToggleBold(){psSnap();const sh=psSheet(),{r1,r2,c1,c2}=psSelRect();const cur=sh.cells[psKey(PS.sel.r,PS.sel.c)];const on=!(cur&&cur.b);
+  for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){const k=psKey(r,c),cell=sh.cells[k]||{};if(on)cell.b=true;else delete cell.b;if(cell.v==null&&!cell.f&&!cell.b)delete sh.cells[k];else sh.cells[k]=cell;}psRender();}
+// insert/delete rows and columns, keeping formulas pointing at the right cells
+function psStructure(kind,at,del){psSnap();const sh=psSheet();const out={};
+  Object.keys(sh.cells).forEach(k=>{const p=psParseKey(k);let {r,c}=p;
+    if(kind==='row'){if(del&&r===at)return;if(r>=at+(del?1:0))r+=del?-1:1;}else{if(del&&c===at)return;if(c>=at+(del?1:0))c+=del?-1:1;}
+    out[psKey(r,c)]=sh.cells[k];});
+  Object.values(out).forEach(cell=>{if(typeof cell.v==='string')cell.v=psShift(cell.v,0,0,kind==='row'?{rowAt:at,del}:{colAt:at,del});});
+  sh.cells=out;if(kind==='row')sh.rows+=del?-1:1;else{sh.cols+=del?-1:1;const w={};Object.keys(sh.colW).forEach(c=>{let i=+c;if(del&&i===at)return;if(i>=at+(del?1:0))i+=del?-1:1;w[i]=sh.colW[c];});sh.colW=w;}
+  psRender();}
+// copy / paste (works with Excel and Google Sheets too)
+function psCopy(e){const sh=psSheet(),{r1,r2,c1,c2}=psSelRect();const rows=[];
+  for(let r=r1;r<=r2;r++){const row=[];for(let c=c1;c<=c2;c++){const cell=sh.cells[psKey(r,c)];row.push(cell&&cell.v!=null?String(cell.v):'');}rows.push(row.join('\t'));}
+  const txt=rows.join('\n');PS.clip={txt,r:r1,c:c1,cells:Array.from({length:r2-r1+1},(_,i)=>Array.from({length:c2-c1+1},(_,j)=>{const cl=sh.cells[psKey(r1+i,c1+j)];return cl?JSON.parse(JSON.stringify(cl)):null;}))};
+  if(e&&e.clipboardData){e.clipboardData.setData('text/plain',txt);e.preventDefault();}}
+function psPaste(text){psSnap();const sh=psSheet(),r0=PS.sel.r,c0=PS.sel.c;
+  if(PS.clip&&PS.clip.txt===text.replace(/\r/g,'').replace(/\n$/,'')){PS.clip.cells.forEach((row,i)=>row.forEach((cl,j)=>{const k=psKey(r0+i,c0+j);if(cl)sh.cells[k]=Object.assign({},cl,{v:psShift(cl.v,r0-PS.clip.r,c0-PS.clip.c)});else delete sh.cells[k];if(r0+i>=sh.rows-1)sh.rows=r0+i+6;if(c0+j>=sh.cols-1)sh.cols=c0+j+3;}));}
+  else{text.replace(/\r/g,'').replace(/\n$/,'').split('\n').forEach((line,i)=>line.split('\t').forEach((v,j)=>psSet(r0+i,c0+j,v)));}
+  psRender();}
+
+// ---------- sheets ----------
+function psSwitch(i){PS.active=i;PS.sel={r:0,c:0,r2:0,c2:0};psRender();}
+function psAddSheet(copy){const name=prompt(copy?'Name for the copy (e.g. Scenario: hire in March)':'Name for the new sheet',copy?psSheet().name+' copy':'Sheet '+(PS.sheets.length+1));if(name===null)return;
+  psSnap();const s=copy?JSON.parse(JSON.stringify(psSheet())):psNewSheet();s.name=name.trim()||'Sheet';PS.sheets.push(s);PS.active=PS.sheets.length-1;psRender();}
+function psRename(i){const n=prompt('Rename sheet',PS.sheets[i].name);if(n&&n.trim()){PS.sheets[i].name=n.trim();psRender();}}
+function psDelSheet(){if(PS.sheets.length<2)return;if(!confirm('Delete the sheet "'+psSheet().name+'"?'))return;psSnap();PS.sheets.splice(PS.active,1);PS.active=Math.max(0,PS.active-1);psRender();}
+
+// ---------- start from the projection ----------
+function psFromProjection(){
+  const sh=psSheet();if(Object.keys(sh.cells).length&&!confirm('Replace what is on "'+sh.name+'" with a sheet built from the current projection?'))return;
+  const rev=g('pr_rev');if(!rev){alert('Enter an annual revenue target above first.');return;}
+  psSnap();const cogsVal=g('pr_cogs_val');const cogsRate=cogsVal==null?0:(cogsMode==='pct'?cogsVal/100:cogsVal/rev);
+  const s=psNewSheet(sh.name);s.cols=16;s.rows=10;const C={};
+  const put=(r,c,v,f,b)=>{C[psKey(r,c)]=Object.assign({v},f?{f}:{},b?{b:true}:{});if(r>=s.rows-2)s.rows=r+8;};
+  const M=12,L=psColName(M+1),months=[...Array(M).keys()];
+  const mcol=i=>psColName(i+1);
+  put(0,0,'Assumptions (change the shaded cells)',null,true);
+  put(1,0,'Starting monthly revenue');put(1,1,Math.round(rev/12*100)/100,'currency');
+  put(2,0,'Monthly growth');put(2,1,(g('pr_growth')||0)/100,'percent');
+  put(3,0,'COGS % of revenue');put(3,1,Math.round(cogsRate*10000)/10000,'percent');
+  put(4,0,'Starting cash');put(4,1,g('pr_cash')||0,'currency');
+  let r=6;put(r,0,'',null,true);months.forEach(i=>put(r,i+1,'M'+(i+1),null,true));put(r,M+1,'Total',null,true);
+  const rowOf={};const line=(label,fn,fmt,bold,total=true)=>{r++;rowOf[label]=r+1;put(r,0,label,null,bold);months.forEach(i=>put(r,i+1,fn(i,mcol(i),r+1),fmt||'currency',bold));if(total)put(r,M+1,'=SUM(B'+(r+1)+':'+mcol(M-1)+(r+1)+')',fmt||'currency',bold);};
+  const moIdx=i=>i+1;
+  const raAdj=i=>raL.reduce((a,x)=>{const k=+x.mo.slice(1);return a+((x.type==='ongoing'&&moIdx(i)>=k)||(x.type==='once'&&moIdx(i)===k)?x.amt:0);},0);
+  const oeAdj=i=>oeL.reduce((a,x)=>{const k=+x.mo.slice(1);return a+((x.type==='ongoing'&&moIdx(i)>=k)||((!x.type||x.type==='once')&&moIdx(i)===k)?x.amt:0);},0);
+  line('Base revenue',(i,col,rr)=>i===0?'=$B$2':'='+mcol(i-1)+rr+'*(1+$B$3)');
+  line('Revenue adjustments',i=>raAdj(i));
+  line('Total revenue',(i,col)=>'='+col+rowOf['Base revenue']+'+'+col+rowOf['Revenue adjustments'],null,true);
+  line('COGS',(i,col)=>'='+col+rowOf['Total revenue']+'*$B$4');
+  line('Gross profit',(i,col)=>'='+col+rowOf['Total revenue']+'-'+col+rowOf['COGS'],null,true);
+  r++;put(r,0,'Expenses',null,true);
+  const firstExp=r+2;
+  ohCats.forEach(cat=>{const t=ohCatTotal(cat);if(t)line(cat.label||'Overhead',()=>Math.round(t*100)/100);});
+  const allow=(g('be_allow')||0)/12,draw=(g('be_draw')||0)/12;
+  if(allow)line('Allowance for unexpected costs',()=>Math.round(allow*100)/100);
+  if(draw)line('Owner pay',()=>Math.round(draw*100)/100);
+  line('One-time / added expenses',i=>oeAdj(i));
+  const lastExp=r+1;
+  line('Total expenses',(i,col)=>'=SUM('+col+firstExp+':'+col+lastExp+')',null,true);
+  line('Net profit',(i,col)=>'='+col+rowOf['Gross profit']+'-'+col+rowOf['Total expenses'],null,true);
+  line('Net profit %',(i,col)=>'=IFERROR('+col+rowOf['Net profit']+'/'+col+rowOf['Total revenue']+',0)','percent',false,false);
+  put(r,M+1,'=IFERROR('+L+rowOf['Net profit']+'/'+L+rowOf['Total revenue']+',0)','percent');
+  line('Ending cash',(i,col)=>i===0?'=$B$5+'+col+rowOf['Net profit']:'='+mcol(i-1)+(r+1)+'+'+col+rowOf['Net profit'],null,true,false);
+  put(r,M+1,'='+mcol(M-1)+(r+1),'currency',true);
+  r+=2;put(r,0,'Tip: change the assumptions at the top, or type over any month. Use Duplicate to try another scenario.');
+  s.cells=C;s.colW={0:230};PS.sheets[PS.active]=s;PS.sel={r:1,c:1,r2:1,c2:1};psRender();
+  toast('Sheet built from the projection. Change the assumptions or any month and everything recalculates.');
+}
+
+// ---------- Excel in / out ----------
+function psExport(){
+  if(typeof XLSX==='undefined'){alert('The Excel library did not load. Check your internet connection and refresh.');return;}
+  const wb=XLSX.utils.book_new();
+  PS.sheets.forEach(sh=>{const ev=psEvalSheet(sh);const ws={};let maxR=0,maxC=0;
+    Object.keys(sh.cells).forEach(k=>{const p=psParseKey(k),cell=sh.cells[k];maxR=Math.max(maxR,p.r);maxC=Math.max(maxC,p.c);const v=ev(k);const o={};
+      if(typeof cell.v==='string'&&cell.v.startsWith('=')){o.f=cell.v.slice(1);if(typeof v==='number'){o.t='n';o.v=v;}else if(typeof v==='boolean'){o.t='b';o.v=v;}else if(v instanceof PsErr){o.t='e';o.v=0;}else{o.t='s';o.v=v==null?'':String(v);}}
+      else if(typeof v==='number'){o.t='n';o.v=v;}else if(typeof v==='boolean'){o.t='b';o.v=v;}else{o.t='s';o.v=v==null?'':String(v);}
+      if(cell.f==='currency')o.z='$#,##0.00';else if(cell.f==='percent')o.z='0.0%';else if(cell.f==='number')o.z='#,##0.00';
+      ws[k]=o;});
+    ws['!ref']='A1:'+psKey(Math.max(maxR,0),Math.max(maxC,0));ws['!cols']=Array.from({length:maxC+1},(_,c)=>({wpx:sh.colW[c]||96}));
+    XLSX.utils.book_append_sheet(wb,ws,(sh.name||'Sheet').replace(/[\\\/?*\[\]:]/g,' ').slice(0,31));});
+  const client=(document.getElementById('client_name').value||'Client').replace(/\s+/g,'_');
+  XLSX.writeFile(wb,'Structure_'+client+'_Planning_'+new Date().toISOString().slice(0,10)+'.xlsx');
+}
+function psImport(ev){
+  const f=ev.target.files[0];if(!f)return;if(typeof XLSX==='undefined'){alert('The Excel library did not load.');return;}
+  const rd=new FileReader();rd.onload=e=>{try{const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array',cellFormula:true,cellNF:true});
+      psSnap();const added=[];
+      wb.SheetNames.forEach(n=>{const ws=wb.Sheets[n];const s=psNewSheet(n);s.colW={};const rg=ws['!ref']?XLSX.utils.decode_range(ws['!ref']):{e:{r:0,c:0}};
+        Object.keys(ws).forEach(k=>{if(k[0]==='!')return;const c=ws[k],p=psParseKey(k);if(!p)return;const cell={};
+          if(c.f)cell.v='='+c.f;else if(c.v!=null&&c.v!=='')cell.v=c.t==='n'?c.v:String(c.w!=null&&c.t!=='s'?c.v:c.v);else return;
+          const z=String(c.z||'');if(/%/.test(z))cell.f='percent';else if(/\$/.test(z))cell.f='currency';else if(/#,##0/.test(z))cell.f='number';
+          s.cells[k]=cell;});
+        s.rows=Math.max(40,rg.e.r+8);s.cols=Math.max(15,rg.e.c+3);(ws['!cols']||[]).forEach((w,i)=>{if(w&&w.wpx)s.colW[i]=Math.min(400,Math.max(60,w.wpx));});if(!s.colW[0])s.colW[0]=180;
+        PS.sheets.push(s);added.push(n);});
+      PS.active=PS.sheets.length-added.length;psRender();toast('Imported '+added.length+' sheet'+(added.length>1?'s':'')+' from '+esc(f.name)+'.');}
+    catch(err){alert('Could not read that Excel file.');}};
+  rd.readAsArrayBuffer(f);ev.target.value='';
+}
+
+// ---------- events ----------
+function psInit(){
+  const host=document.getElementById('ps-host');if(!host)return;
+  let dragging=false;
+  host.addEventListener('mousedown',e=>{const rz=e.target.closest('.ps-rz');
+    if(rz){e.preventDefault();const c=+rz.dataset.rz,sx=e.clientX,w0=psSheet().colW[c]||96;
+      const mv=ev=>{psSheet().colW[c]=Math.max(50,w0+ev.clientX-sx);const th=host.querySelector('th[data-col="'+c+'"]');if(th)th.style.width=psSheet().colW[c]+'px';};
+      const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);};document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);return;}
+    const td=e.target.closest('td[data-r]');if(!td||e.target.classList.contains('ps-in'))return;
+    if(PS.editing){const inp=host.querySelector('.ps-in');if(inp&&inp.value.startsWith('=')){e.preventDefault();inp.value+=psKey(+td.dataset.r,+td.dataset.c);inp.focus();document.getElementById('ps-fx').value=inp.value;return;}psCommit(inp?inp.value:'');}
+    const r=+td.dataset.r,c=+td.dataset.c;
+    if(e.shiftKey){PS.sel.r2=r;PS.sel.c2=c;}else PS.sel={r,c,r2:r,c2:c};
+    dragging=true;host.focus();psRender();});
+  host.addEventListener('mouseover',e=>{if(!dragging)return;const td=e.target.closest('td[data-r]');if(!td)return;if(PS.sel.r2!==+td.dataset.r||PS.sel.c2!==+td.dataset.c){PS.sel.r2=+td.dataset.r;PS.sel.c2=+td.dataset.c;psRender();}});
+  document.addEventListener('mouseup',()=>{dragging=false;});
+  host.addEventListener('dblclick',e=>{if(e.target.closest('td[data-r]'))psStartEdit();});
+  host.addEventListener('keydown',e=>{if(PS.editing)return;const k=e.key,mod=e.ctrlKey||e.metaKey;
+    if(mod&&k.toLowerCase()==='z'){e.preventDefault();e.shiftKey?psRedo():psUndo();return;}
+    if(mod&&k.toLowerCase()==='y'){e.preventDefault();psRedo();return;}
+    if(mod&&k.toLowerCase()==='d'){e.preventDefault();psFill('down');return;}
+    if(mod&&k.toLowerCase()==='r'){e.preventDefault();psFill('right');return;}
+    if(mod&&k.toLowerCase()==='b'){e.preventDefault();psToggleBold();return;}
+    if(mod)return;
+    const mv={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];
+    if(mv){e.preventDefault();psMove(mv[0],mv[1],e.shiftKey);return;}
+    if(k==='Enter'||k==='F2'){e.preventDefault();psStartEdit();return;}
+    if(k==='Tab'){e.preventDefault();psMove(0,e.shiftKey?-1:1);return;}
+    if(k==='Delete'||k==='Backspace'){e.preventDefault();psClear();return;}
+    if(k.length===1){e.preventDefault();psStartEdit(k);}});
+  host.addEventListener('copy',e=>{if(!PS.editing)psCopy(e);});
+  host.addEventListener('cut',e=>{if(!PS.editing){psCopy(e);psClear();}});
+  host.addEventListener('paste',e=>{if(PS.editing)return;e.preventDefault();psPaste((e.clipboardData||window.clipboardData).getData('text'));});
+  const fx=document.getElementById('ps-fx');
+  fx.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();psSnap();psSet(PS.sel.r,PS.sel.c,fx.value);psMove(1,0);host.focus();}else if(e.key==='Escape'){psSyncBar();host.focus();}});
+  psRender();
+}
 
 fillIndSelects();
 renderCL();initSnapshot();ohInitEvents();renderOH();issInitDrag();rCC();rLn();rCI();rCO();rCol();rIss();rPkg();rRA();rOE();rMix();rRep();renderBench();renderDash();
 advWatch();
+psInit();
 attachAllCurrency();
 
 // Re-attach currency formatting after dynamic rows are added
