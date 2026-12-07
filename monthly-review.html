@@ -167,6 +167,10 @@ h2{font-size:18px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}
 .rpcard.min .rpbar{border-bottom:none}
 .finds{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
 .finds h4{font-size:13px;font-weight:600;margin-bottom:6px}
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.find.dis .tx{color:var(--stone,#6B6560);text-decoration:line-through}
+.disbox{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.disbox summary{cursor:pointer;font-size:13px;color:var(--stone,#6B6560)}
 .find{display:flex;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
 .find:first-of-type{border-top:none}
 .find .tx{flex:1;min-width:0}
@@ -472,7 +476,7 @@ function updateProgress(){
 function updateCounts(){
   const open=S.issues.filter(i=>i.st!=='Fixed').length;$('c_is').textContent=open||'';$('c_is').style.display=open?'':'none';
   const fl=S.accounts.filter(a=>acctFlags(a).some(f=>f.c!=='good')).length;$('c_acc').textContent=fl||'';$('c_acc').style.display=fl?'':'none';
-  const rf=S.reports.reduce((a,r)=>a+rpFindings(r).length,0);$('c_rp').textContent=rf||'';$('c_rp').style.display=rf?'':'none';
+  const rf=S.reports.reduce((a,r)=>a+rpActive(r).length,0);$('c_rp').textContent=rf||'';$('c_rp').style.display=rf?'':'none';
 }
 
 // ================= issues core =================
@@ -713,7 +717,7 @@ function rpFiles(files){
         const aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:'',blankrows:false});got[fi]=rpParse(aoa,file.name);}
       catch(err){bad.push(file.name+(err&&err.message?' ('+err.message+')':''));}
       if(++done===list.length){got.forEach(r=>{if(r){r.min=false;S.reports.push(r);}});touch();rReports();
-        const n=got.filter(Boolean).reduce((a,r)=>a+rpFindings(r).length,0);
+        const n=got.filter(Boolean).reduce((a,r)=>a+rpActive(r).length,0);
         if(got.some(Boolean))toast(n?(n+' item'+(n>1?'s':'')+' flagged for review.'):'No negatives, unclassified amounts or spikes found.');
         if(bad.length)alert('Could not read:\n'+bad.join('\n')+'\n\nExport the report from QuickBooks as Excel or CSV and try again.');}};
     rd.readAsArrayBuffer(file);});
@@ -755,20 +759,30 @@ function rpFindings(r){
   }
   r._f=out;r._fv=r.rows.length;return out;
 }
+function fKey(f){return f.row+'_'+f.col+'_'+f.c;}
+function isDis(r,f){return (r.dismissed||[]).includes(fKey(f));}
+function rpActive(r){return rpFindings(r).filter(f=>!isDis(r,f));}
+function dismissF(i,key,on){const r=S.reports[i];r.dismissed=(r.dismissed||[]).filter(x=>x!==key);if(on)r.dismissed.push(key);touch();rReports();}
+function dismissAll(i){const r=S.reports[i];r.dismissed=rpFindings(r).map(fKey);touch();rReports();toast('All flags dismissed for '+r.title+'.');}
+function restoreAll(i){S.reports[i].dismissed=[];touch();rReports();}
 function rReports(){
   const w=$('rp_list');
   if(!S.reports.length){w.innerHTML='<div class="empty">No reports yet.</div>';updateCounts();return;}
   w.innerHTML=S.reports.map((r,i)=>{
-    const F=rpFindings(r);const cellCls={};F.forEach(f=>{cellCls[f.row+'_'+f.col]=f.c;});
+    const ALL=rpFindings(r);const F=ALL.filter(f=>!isDis(r,f));const D=ALL.filter(f=>isDis(r,f));const cellCls={};F.forEach(f=>{cellCls[f.row+'_'+f.col]=f.c;});
     const head='<tr><th></th>'+r.cols.map(c=>'<th>'+esc(c||'Total')+'</th>').join('')+'</tr>';
     const rows=r.rows.map((x,ri)=>{const cls=x.kind==='h'?'h':x.kind==='tot'?'tot':x.kind==='key'?'key':'';
       return '<tr class="'+cls+'" data-rp="'+r.id+'" data-row="'+ri+'"><td style="padding-left:'+(8+x.depth*14)+'px">'+esc(x.label)+(x.kind!=='h'?' <button class="ibtn addi" title="Add issue for this line" aria-label="Add issue" onclick="issueFromRow('+i+','+ri+')"><i class="ti ti-flag-plus"></i></button>':'')+' '+issueBadge('rp',r.id,ri)+'</td>'+
         x.vals.map((v,ci)=>'<td class="'+(cellCls[ri+'_'+ci]||(v<0?'neg':''))+'">'+(x.kind==='h'?'':money0(v))+'</td>').join('')+'</tr>';}).join('');
-    const fl=F.length?'<div class="finds"><h4>'+F.length+' item'+(F.length>1?'s':'')+' to review</h4>'+F.slice(0,60).map((f,k)=>{const has=issuesFor('rp',r.id,f.row).length;
-        return '<div class="find"><span class="chip '+(f.c==='spike'?'warn':'bad')+'">'+(f.c==='spike'?'Spike':/no class/.test(f.t)?'Unclassified':'Negative')+'</span><span class="tx">'+esc(f.t)+'</span>'+
-        (has?issueBadge('rp',r.id,f.row):'<button class="btn sm" onclick="issueFromFinding('+i+','+k+')"><i class="ti ti-flag-plus"></i> Add issue</button>')+
-        '<button class="ibtn" title="Show in report" aria-label="Show in report" onclick="flash(document.querySelector(\'tr[data-rp=&quot;'+r.id+'&quot;][data-row=&quot;'+f.row+'&quot;]\'))"><i class="ti ti-eye"></i></button></div>';}).join('')+(F.length>60?'<div class="muted small">Showing first 60.</div>':'')+'</div>'
-      :'<div class="finds"><span class="chip good">Nothing flagged</span> <span class="muted small">No negatives, unclassified amounts or spikes found.</span></div>';
+    const fRow=(f,dis)=>{const has=issuesFor('rp',r.id,f.row).length;const key=fKey(f);
+        return '<div class="find'+(dis?' dis':'')+'"><span class="chip '+(dis?'':f.c==='spike'?'warn':'bad')+'">'+(f.c==='spike'?'Spike':/no class/.test(f.t)?'Unclassified':'Negative')+'</span><span class="tx">'+esc(f.t)+'</span>'+
+        (dis?'<button class="btn sm" onclick="dismissF('+i+',\''+key+'\',false)"><i class="ti ti-arrow-back-up"></i> Restore</button>':
+        (has?issueBadge('rp',r.id,f.row):'<button class="btn sm" onclick="issueFromFinding('+i+',\''+key+'\')"><i class="ti ti-flag-plus"></i> Add issue</button>')+
+        '<button class="btn sm ghost" title="Dismiss this flag" onclick="dismissF('+i+',\''+key+'\',true)"><i class="ti ti-x"></i> Dismiss</button>')+
+        '<button class="ibtn" title="Show in report" aria-label="Show in report" onclick="flash(document.querySelector(\'tr[data-rp=&quot;'+r.id+'&quot;][data-row=&quot;'+f.row+'&quot;]\'))"><i class="ti ti-eye"></i></button></div>';};
+    const disBox=D.length?'<details class="disbox"'+(r.showDis?' open':'')+' ontoggle="S.reports['+i+'].showDis=this.open"><summary>'+D.length+' dismissed</summary>'+D.map(f=>fRow(f,true)).join('')+(D.length>1?'<div style="margin-top:6px"><button class="btn sm ghost" onclick="restoreAll('+i+')"><i class="ti ti-arrow-back-up"></i> Restore all</button></div>':'')+'</details>':'';
+    const fl=F.length?'<div class="finds"><div class="fhead"><h4>'+F.length+' item'+(F.length>1?'s':'')+' to review</h4>'+(F.length>1?'<button class="btn sm ghost" onclick="if(confirm(\'Dismiss all '+F.length+' flags on this report?\'))dismissAll('+i+')"><i class="ti ti-x"></i> Dismiss all</button>':'')+'</div>'+F.slice(0,60).map(f=>fRow(f,false)).join('')+(F.length>60?'<div class="muted small">Showing first 60.</div>':'')+disBox+'</div>'
+      :'<div class="finds"><span class="chip good">Nothing flagged</span> <span class="muted small">'+(D.length?'All flags dismissed.':'No negatives, unclassified amounts or spikes found.')+'</span>'+disBox+'</div>';
     return '<div class="card rpcard'+(r.min?' min':'')+'"><div class="rpbar">'+
       '<button class="ibtn" aria-expanded="'+!r.min+'" title="'+(r.min?'Open':'Minimize')+'" onclick="S.reports['+i+'].min=!S.reports['+i+'].min;touch();rReports()"><i class="ti ti-chevron-'+(r.min?'right':'down')+'"></i></button>'+
       '<span class="t">'+esc(r.title)+'</span><span class="muted small">'+esc(r.period||'')+'</span>'+(F.length?'<span class="chip '+(F.some(f=>f.c==='flag')?'bad':'warn')+'">'+F.length+' flagged</span>':'<span class="chip good">OK</span>')+
@@ -777,7 +791,7 @@ function rReports(){
   }).join('');
   updateCounts();
 }
-function issueFromFinding(i,k){const r=S.reports[i],f=rpFindings(r)[k];addIssue({desc:r.title+(r.period?' ('+r.period+')':'')+': '+f.t,area:f.area,pri:f.c==='flag'?'High':'Medium',link:{type:'rp',id:r.id,row:f.row}});rReports();}
+function issueFromFinding(i,k){const r=S.reports[i],f=rpFindings(r).find(x=>fKey(x)===k);if(!f)return;addIssue({desc:r.title+(r.period?' ('+r.period+')':'')+': '+f.t,area:f.area,pri:f.c==='flag'?'High':'Medium',link:{type:'rp',id:r.id,row:f.row}});rReports();}
 function issueFromRow(i,ri){const r=S.reports[i],x=r.rows[ri];const v=x.vals[x.vals.length-1];addIssue({desc:r.title+': '+x.label+(v!=null?' ('+money(v)+')':'')+'. ',area:rpKind(r)==='bs'?'Balance sheet':'P&L',link:{type:'rp',id:r.id,row:ri}});rReports();}
 (function(){const d=$('up');['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('drag');}));['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('drag');}));d.addEventListener('drop',e=>rpFiles(e.dataTransfer.files));})();
 
@@ -1037,8 +1051,8 @@ function exportExcel(){
   add('Accounts',[['Account','Type','Feed','Last reconciled','For review','Status','Notes']].concat(S.accounts.map(a=>[a.name,a.type,a.feed,a.lastRec,a.forReview||0,acctFlags(a).map(f=>f.t).join(', '),a.note])),[30,12,14,14,10,30,40]);
   add('Transactions',[['Account','Date','Payee / description','Amount','Age (days)','Status','Note']].concat(S.outstanding.map(o=>[o.acct,o.date,o.payee,o.amount,outAge(o),o.st||'Open',o.note])),[24,12,36,12,10,10,40]);
   add('Checklist',[['Section','Step','Status','Note']].concat(ALLSTEPS.map(st=>{const v=S.steps[st.id]||{};return [st.sec.title,st.l,{ok:'OK',issue:'Issue',na:'N/A'}[v.st]||'Not done',v.note||''];})),[28,56,10,50]);
-  const fr=[['Report','Line','Finding','Type']];S.reports.forEach(r=>rpFindings(r).forEach(f=>fr.push([r.title,r.rows[f.row].label,f.t,f.c==='spike'?'Spike':'Flag'])));
-  add('Report flags',fr,[30,30,70,10]);
+  const fr=[['Report','Line','Finding','Type','Status']];S.reports.forEach(r=>rpFindings(r).forEach(f=>fr.push([r.title,r.rows[f.row].label,f.t,f.c==='spike'?'Spike':'Flag',isDis(r,f)?'Dismissed':'Open'])));
+  add('Report flags',fr,[30,30,70,10,12]);
   XLSX.writeFile(wb,fileBase()+'.xlsx');
 }
 
