@@ -1043,6 +1043,7 @@ const steps={
     {l:'Run P&L by month for last few months',n:''},
     {l:'Review sales. Recorded properly, no uncategorized income',n:''},
     {l:'Review expenses. Check COGS vs expense categories',n:''},
+    {l:'Review all expenses sorted by name',n:'1. All in the right expense account. 2. All have payees, no wrong transactions'},
     {l:'Check for uncategorized expenses, personal charges in P&L',n:''},
     {l:'Review COGS classification',n:''},
     {l:'Review chart of accounts for duplicates or wrong accounts',n:''},
@@ -2574,7 +2575,7 @@ function loadSession(event){
       updateClientLabel();
 
       // Checklist
-      if(data.checklist){ Object.keys(data.checklist).forEach(p=>{ if(chk[p]) chk[p]=data.checklist[p]; }); renderCL(); }
+      if(data.checklist){ Object.keys(data.checklist).forEach(p=>{ if(chk[p]) chk[p]=data.checklist[p]; }); if(chk.phase3&&chk.phase3.length===steps.phase3.length-1)chk.phase3.splice(4,0,false); renderCL(); }
 
       // Overhead (new editable format or legacy fixed fields)
       if(data.overhead){ ohLoad(data.overhead); }
