@@ -431,6 +431,7 @@ const SECTIONS=[
   {id:'plmonth',p:'P&L by month has unusual amounts',l:'P&L by month looks normal',h:'Look for spikes, missing or doubled recurring charges, and items in the wrong account. Upload it on QB Reports to flag spikes.',go:'reports'},
   {id:'plclass',p:'P&L by class has unclassified or misclassified amounts',l:'P&L by class: nothing unclassified or in the wrong class',h:'Mark N/A if the client does not use classes. Upload it on QB Reports to flag unclassified amounts.',go:'reports'},
   {id:'cogs',p:'COGS and expenses are miscoded',l:'COGS and expenses are coded correctly',h:'Job costs in COGS, overhead in expenses.'},
+  {id:'expname',p:'Expense transactions in the wrong account, missing a payee, or wrong',l:'All expenses reviewed, sorted by name',h:'Run Transaction detail by account for expenses, sorted by name. Check: 1. each one is in the right expense account. 2. each one has a payee and none look wrong.',go:'reports'},
   {id:'plneg',p:'Negative lines on the P&L',l:'No negative lines on the P&L',h:'Negative income or expense usually means a miscoded refund or transfer.',go:'reports'}]},
  {id:'bs',title:'Balance sheet',area:'Balance sheet',steps:[
   {id:'bsneg',p:'Negative balances on the balance sheet',l:'No negative balances on the balance sheet',h:'Upload the balance sheet on QB Reports to flag negatives.',go:'reports'},
